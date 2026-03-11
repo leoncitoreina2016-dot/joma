@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | PONPAPERConnect</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../img/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    .auth-page {
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 2rem;
+      text-align: center;
+    }
+    .auth-forms {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .form-box {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      flex: 1 1 300px;
+    }
+    .form-box input {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .form-box button {
+      padding: 0.8rem 1.5rem;
+      background: #EA5455;
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .form-box button:hover {
+      background: #c44445;
+    }
+    #msg {
+      margin-top: 1.5rem;
+      font-weight: 600;
+      color: #EA5455;
+    }
+    #apiInfo {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">CIPEPONPAPER<span>Connect</span></div>
+    <nav class="site-nav">
+      <ul>
+        <li><a href="../index.html" data-i18n="nav.home">Inicio</a></li>
+        <li><a href="productes.html" data-i18n="nav.products">Productos</a></li>
+        <li><a href="pressupost.html" data-i18n="nav.budget">Presupuesto</a></li>
+        <li><a href="contacte.html" data-i18n="nav.contact">Contacto</a></li>
+        <li><a href="login.html" class="active" data-i18n="nav.login">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <h1 data-i18n="auth.title">Acceder o registrarse</h1>
+
+    <section class="auth-forms">
+      <div class="form-box">
+        <h2 data-i18n="auth.register">Registrarse</h2>
+        <form id="registerForm">
+          <input type="text" name="username" data-i18n="auth.username" placeholder="Usuario" required>
+          <input type="email" name="email" data-i18n="auth.email" placeholder="Correo electrónico" required>
+          <input type="password" name="password" data-i18n="auth.password" placeholder="Contraseña" required>
+          <button type="submit" data-i18n="auth.createAccount">Crear cuenta</button>
+        </form>
+      </div>
+
+      <div class="form-box">
+        <h2 data-i18n="auth.login">Iniciar sesión</h2>
+        <form id="loginForm">
+          <input type="text" name="username" data-i18n="auth.username" placeholder="Usuario" required>
+          <input type="password" name="password" data-i18n="auth.password" placeholder="Contraseña" required>
+          <button type="submit" data-i18n="auth.enter">Entrar</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="msg"></div>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script>
+    const msg = document.getElementById('msg');
+
+      async function detectApiBase() {
+        const override = new URLSearchParams(location.search).get('apiBase');
+        if (override) {
+          try { localStorage.setItem('apiBase', override); } catch(_){ }
+          // using override API base
+          return override.replace(/\/+$/, '');
+        }
+        const saved = window.localStorage.getItem('apiBase');
+        if (saved) {
+          // using saved API base
+          return saved.replace(/\/+$/, '');
+        }
+
+        const hostBase = `${location.protocol}//${location.host}`;
+        const candidates = [
+          `${hostBase}/ponpaper-backend-1.0-SNAPSHOT`,
+          `${hostBase}/ponpaper-backend`,
+          'http://localhost:8080/ponpaper-backend-1.0-SNAPSHOT',
+          'http://localhost:8080/ponpaper-backend',
+          hostBase
+        ];
+
+        // testing API candidates
+        for (const base of candidates) {
+          try {
+            // testing base
+            const res = await fetch(`${base.replace(/\/+$/, '')}/api/products`, { method: 'GET', credentials: 'include' });
+            // response for base
+            if (res.ok) {
+              // found working API base
+              return base.replace(/\/+$/, '');
+            }
+          } catch (e) { 
+            // error testing base
+          }
+        }
+        // no working API base found, using fallback
+        return `${hostBase}`;
+      }
+
+    (async () => {
+      const basePath = await detectApiBase();
+      window.apiBase = basePath;
+      // apiBase = set
+
+      // Registro
+      document.getElementById('registerForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const form = new FormData(e.target);
+        const params = new URLSearchParams();
+        for (const [k,v] of form.entries()) params.append(k, v);
+        const fetchOptions = { method: 'POST', body: params, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } };
+        if (location.protocol.startsWith('http')) {
+          fetchOptions.credentials = 'include';
+        }
+        try {
+          const res = await fetch(`${basePath}/api/register`, fetchOptions);
+          const text = await res.text();
+          try {
+            const data = JSON.parse(text);
+            msg.textContent = data.message || `${res.status} ${res.statusText}`;
+            if (res.ok && data.status === "ok") {
+              // Guardar el nombre de usuario en localStorage
+              if (data.user && data.user.name) {
+                localStorage.setItem('username', data.user.name);
+                localStorage.setItem('userId', data.user.id);
+                // saved username from registration
+              }
+              // Redirigir con parámetro de sesión
+              window.location.href = '../index.html?logged=true';
+            }
+          } catch (_) {
+            msg.textContent = `HTTP ${res.status} ${res.statusText}: ${text.substring(0,200)}`;
+          }
+        } catch (err) {
+          msg.textContent = `Error de conexión: ${err.message}`;
+        }
+      };
+
+      // Login
+      document.getElementById('loginForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const form = new FormData(e.target);
+        const params = new URLSearchParams();
+        for (const [k,v] of form.entries()) params.append(k, v);
+        const fetchOptions = { method: 'POST', body: params, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } };
+        if (location.protocol.startsWith('http')) {
+          fetchOptions.credentials = 'include';
+        }
+        try {
+          const res = await fetch(`${basePath}/api/login`, fetchOptions);
+          const text = await res.text();
+          try {
+            const data = JSON.parse(text);
+            msg.textContent = data.message || `${res.status} ${res.statusText}`;
+            if(res.ok && data.status === "ok") {
+              // Guardar el nombre de usuario en localStorage
+              if (data.user && data.user.name) {
+                localStorage.setItem('username', data.user.name);
+                localStorage.setItem('userId', data.user.id);
+                // saved username from login
+              }
+              // Redirigir con parámetro de sesión
+              window.location.href = '../index.html?logged=true';
+            }
+          } catch (_) {
+            msg.textContent = `HTTP ${res.status} ${res.statusText}: ${text.substring(0,200)}`;
+          }
+        } catch (err) {
+          msg.textContent = `Error de conexión: ${err.message}`;
+        }
+      };
+    })();
+  </script>
+  <script src="../js/main.js"></script>
+
+<!-- Eliminado bloque duplicado de usuario/salir, solo main.js gestiona el menú -->
+
+<script>
+  (function(){
+    async function detectApiBase() {
+      const override = new URLSearchParams(location.search).get('apiBase');
+      if (override) {
+        try { localStorage.setItem('apiBase', override); } catch(_){ }
+        return override.replace(/\/+$/, '');
+      }
+      const saved = window.localStorage.getItem('apiBase');
+      if (saved) {
+        return saved.replace(/\/+$/, '');
+      }
+      const hostBase = `${location.protocol}//${location.host}`;
+      const candidates = [
+        `${hostBase}/ponpaper-backend-1.0-SNAPSHOT`,
+        `${hostBase}/ponpaper-backend`,
+        'http://localhost:8080/ponpaper-backend-1.0-SNAPSHOT',
+        'http://localhost:8080/ponpaper-backend',
+        hostBase
+      ];
+      for (const base of candidates) {
+        try {
+          const res = await fetch(`${base.replace(/\/+$/, '')}/api/products`, { method: 'GET', credentials: 'include' });
+          if (res.ok) {
+            return base.replace(/\/+$/, '');
+          }
+        } catch (e) {}
+      }
+      return `${hostBase}`;
+    }
+    async function start() {
+      const basePath = await detectApiBase();
+      const nav = document.querySelector('.site-nav ul');
+      if (!nav) return;
+      try {
+        const res = await fetch(`${basePath}/api/user`, { credentials: 'include' });
+        if (res.ok) {
+          const data = await res.json();
+          const loginLink = nav.querySelector('a[href="login.html"]') || nav.querySelector('a[href="../pages/login.html"]');
+          const loginItem = loginLink ? loginLink.parentElement : null;
+          if (data.authenticated && data.user) {
+            if (loginItem) loginItem.remove();
+            const liUser = document.createElement('li');
+            liUser.innerHTML = `<span>Hola, ${data.user.name}</span>`;
+            const liLogout = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#';
+            a.textContent = 'Salir';
+            a.onclick = async (e) => {
+              e.preventDefault();
+              localStorage.removeItem('usuarioConectado');
+              localStorage.removeItem('username');
+              localStorage.removeItem('userId');
+              location.reload();
+            };
+            liLogout.appendChild(a);
+            nav.appendChild(liUser);
+            nav.appendChild(liLogout);
+          } else {
+            const savedUsername = localStorage.getItem('username');
+            const savedUserId = localStorage.getItem('userId');
+            const urlParams = new URLSearchParams(location.search);
+            const justLoggedIn = urlParams.get('logged') === 'true';
+            if (savedUsername && (savedUserId || justLoggedIn)) {
+              if (loginItem) loginItem.remove();
+              const liUser = document.createElement('li');
+              liUser.innerHTML = `<span>Hola, ${savedUsername}</span>`;
+              const liLogout = document.createElement('li');
+              const a = document.createElement('a');
+              a.href = '#';
+              a.textContent = 'Salir';
+              a.onclick = async (e) => {
+                e.preventDefault();
+                localStorage.removeItem('usuarioConectado');
+                localStorage.removeItem('username');
+                localStorage.removeItem('userId');
+                location.reload();
+              };
+              liLogout.appendChild(a);
+              nav.appendChild(liUser);
+              nav.appendChild(liLogout);
+            }
+          }
+        }
+      } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', start);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "home": "Inici",
+    "products": "Productes",
+    "budget": "Pressupost", 
+    "contact": "Contacte",
+    "login": "Accedeix / Registra't",
+    "myOrders": "Les meves comandes",
+    "logout": "Sortir",
+    "adminPanel": "Panell d'Administració",
+    "adminProducts": "Productes (Admin)",
+    "adminOrders": "Comandes (Admin)",
+    "hello": "Hola, {name}"
+  },
+  "hero": {
+    "title": "Solucions sostenibles per a rotulació i suports publicitaris",
+    "subtitle": "Dissenyem, produïm i subministrem amb materials ecològics i tecnològicament avançats.",
+    "cta": "Veure productes"
+  },
+  "products": {
+    "title": "Productes destacats",
+    "pageTitle": "Productes",
+    "loadError": "Error en carregar productes",
+    "emptyList": "No hi ha productes disponibles",
+    "materialLabel": "Material: {material}",
+    "stock": {
+      "out": "Sense estoc",
+      "low": "Poques unitats ({count})",
+      "in": "En estoc ({count})"
+    }
+  },
+  "about": {
+    "title": "Qui som",
+    "text1": "Som CIPEPONPAPER, una empresa dedicada al disseny i fabricació de materials d'impressió i suport publicitari, centrats en la innovació i la sostenibilitat.",
+    "text2": "Oferim assessorament personalitzat i un servei integral per fer realitat les teves idees, des del concepte fins al producte final."
+  },
+  "footer": {
+    "copyright": "© 2025 CIPEPONPAPER | Dissenyat per Jonathan Reina"
+  },
+  "auth": {
+    "title": "Accedeix o registra't",
+    "register": "Registrar-se",
+    "login": "Iniciar sessió",
+    "username": "Usuari",
+    "email": "Correu electrònic", 
+    "password": "Contrasenya",
+    "createAccount": "Crear compte",
+    "enter": "Entrar"
+  },
+  "errors": {
+    "connection": "Error de connexió",
+    "requiredData": "Falten dades obligatòries",
+    "invalidCredentials": "Usuari o contrasenya incorrectes",
+    "emailExists": "El correu ja està registrat",
+    "registerSuccess": "Usuari registrat correctament",
+    "loginSuccess": "Login correcte"
+  },
+  "cart": {
+    "title": "Carret de compres",
+    "addToCart": "Afegir al carret",
+    "removeFromCart": "Eliminar del carret",
+    "empty": "El carret està buit",
+    "total": "Total",
+    "checkout": "Finalitzar compra",
+    "close": "Tancar",
+    "continueShopping": "Continuar comprant",
+    "quantity": "Quantitat",
+    "price": "Preu",
+    "itemTotal": "Subtotal",
+    "addSuccess": "Producte afegit al carret",
+    "addError": "Error en afegir al carret",
+    "updateError": "Error en actualitzar la quantitat",
+    "removeError": "Error en eliminar del carret",
+    "removeSuccess": "Producte eliminat del carret",
+    "loginRequired": "Has d'iniciar sessió per usar el carret",
+    "minQuantityError": "La quantitat mínima és 1",
+    "maxStockError": "Estoc màxim disponible: {count} unitats",
+    "stockMaxReached": "S'ha assolit l'estoc màxim"
+  }
+  ,
+  "checkout": {
+    "title": "Finalitzar compra",
+    "cancel": "Cancel·lar",
+    "confirm": "Confirmar comanda",
+    "error": "Error en processar la comanda",
+    "success": "Comanda #{order_id} realitzada amb èxit! Total: €{total}",
+    "form": {
+      "name": "Nom complet *",
+      "address": "Adreça *",
+      "city": "Ciutat *",
+      "postalCode": "Codi postal *",
+      "phone": "Telèfon"
+    }
+  },
+  "orders": {
+    "title": "Les meves comandes",
+    "loading": "Carregant comandes...",
+    "emptyTitle": "Encara no tens comandes",
+    "emptyText": "Explora el nostre catàleg i fes la teva primera comanda!",
+    "viewProducts": "Veure productes",
+    "orderLabel": "Comanda #{id}",
+    "quantity": "Quantitat",
+    "status": {
+      "pending": "Pendent",
+      "processing": "En procés",
+      "shipped": "Enviada",
+      "delivered": "Lliurada",
+      "cancelled": "Cancel·lada"
+    }
+  }
+  ,
+  "social": {
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "youtube": "YouTube"
+  },
+  "home": {
+    "cards": {
+      "card1": { "title": "EXPOSITORS PER A FULLETS", "alt": "Expositors per a fullets" },
+      "card2": { "title": "SUPORTS DE MARXANDATGE", "alt": "Suports merchandising" },
+      "card3": { "title": "MARCS PORTACARTELLS", "alt": "Marcs portacartells" },
+      "card4": { "title": "SISTEMES D'EXPOSICIÓ", "alt": "Sistemes d'exposició" },
+      "card5": { "title": "EXPOSITORS DE PRODUCTE", "alt": "Expositors de producte" },
+      "card6": { "title": "SUPORTS DE CARTELLERIA", "alt": "Suports de cartelleria" },
+      "card7": { "title": "REGAL PROMOCIONAL", "alt": "Regal promocional" },
+      "card8": { "title": "PORTAPREUS", "alt": "Portapreus" },
+      "card9": { "title": "PERSONALITZACIÓ", "alt": "Personalització" }
+    }
+  }
+  ,
+  "contact": {
+    "title": "Contacta amb nosaltres",
+    "phoneLabel": "Tel:",
+    "emailLabel": "Email:",
+    "form": {
+      "name": "Nom",
+      "email": "Correu electrònic",
+      "message": "Missatge"
+    },
+    "send": "Enviar",
+    "sentSimulated": "Missatge enviat (simulat)."
+  },
+  "budget": {
+    "title": "Sol·licita un pressupost",
+    "form": {
+      "name": "Nom i cognoms",
+      "email": "Correu electrònic",
+      "details": "Descripció del projecte"
+    },
+    "send": "Enviar sol·licitud",
+    "sentSimulated": "Pressupost enviat (simulat)."
+  }
+}

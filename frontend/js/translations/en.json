@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "budget": "Budget", 
+    "contact": "Contact",
+    "login": "Login / Register",
+    "myOrders": "My Orders",
+    "logout": "Logout",
+    "adminPanel": "Admin Panel",
+    "adminProducts": "Products (Admin)",
+    "adminOrders": "Orders (Admin)",
+    "hello": "Hello, {name}"
+  },
+  "hero": {
+    "title": "Sustainable solutions for signage and advertising supports",
+    "subtitle": "We design, produce and supply with ecological and technologically advanced materials.",
+    "cta": "View products"
+  },
+  "products": {
+    "title": "Featured products",
+    "pageTitle": "Products",
+    "loadError": "Error loading products",
+    "emptyList": "No products available",
+    "materialLabel": "Material: {material}",
+    "stock": {
+      "out": "Out of stock",
+      "low": "Few units ({count})",
+      "in": "In stock ({count})"
+    }
+  },
+  "about": {
+    "title": "About us",
+    "text1": "We are CIPEPONPAPER, a company dedicated to the design and manufacture of printing materials and advertising support, focused on innovation and sustainability.",
+    "text2": "We offer personalized advice and an integral service to make your ideas come true, from concept to final product."
+  },
+  "footer": {
+    "copyright": "© 2025 CIPEPONPAPER | Designed by Jonathan Reina"
+  },
+  "auth": {
+    "title": "Login or register",
+    "register": "Register",
+    "login": "Login",
+    "username": "Username",
+    "email": "Email", 
+    "password": "Password",
+    "createAccount": "Create account",
+    "enter": "Enter"
+  },
+  "errors": {
+    "connection": "Connection error",
+    "requiredData": "Required data missing",
+    "invalidCredentials": "Incorrect username or password",
+    "emailExists": "Email already registered",
+    "registerSuccess": "User registered successfully",
+    "loginSuccess": "Login successful"
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "addToCart": "Add to cart",
+    "removeFromCart": "Remove from cart",
+    "empty": "Cart is empty",
+    "total": "Total",
+    "checkout": "Checkout",
+    "close": "Close",
+    "continueShopping": "Continue shopping",
+    "quantity": "Quantity",
+    "price": "Price",
+    "itemTotal": "Subtotal",
+    "addSuccess": "Product added to cart",
+    "addError": "Error adding to cart",
+    "updateError": "Error updating quantity",
+    "removeError": "Error removing from cart",
+    "removeSuccess": "Product removed from cart",
+    "loginRequired": "You must login to use the cart",
+    "minQuantityError": "Minimum quantity is 1",
+    "maxStockError": "Maximum available stock: {count} units",
+    "stockMaxReached": "Maximum stock reached"
+  }
+  ,
+  "checkout": {
+    "title": "Checkout",
+    "cancel": "Cancel",
+    "confirm": "Confirm order",
+    "error": "Error processing the order",
+    "success": "Order #{order_id} placed successfully! Total: €{total}",
+    "form": {
+      "name": "Full name *",
+      "address": "Address *",
+      "city": "City *",
+      "postalCode": "Postal code *",
+      "phone": "Phone"
+    }
+  },
+  "orders": {
+    "title": "My Orders",
+    "loading": "Loading orders...",
+    "emptyTitle": "You have no orders yet",
+    "emptyText": "Explore our catalog and place your first order!",
+    "viewProducts": "View products",
+    "orderLabel": "Order #{id}",
+    "quantity": "Quantity",
+    "status": {
+      "pending": "Pending",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    }
+  }
+  ,
+  "social": {
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "youtube": "YouTube"
+  },
+  "home": {
+    "cards": {
+      "card1": { "title": "BROCHURE HOLDERS", "alt": "Brochure holders" },
+      "card2": { "title": "MERCHANDISING DISPLAYS", "alt": "Merchandising supports" },
+      "card3": { "title": "POSTER FRAMES", "alt": "Poster frames" },
+      "card4": { "title": "DISPLAY SYSTEMS", "alt": "Display systems" },
+      "card5": { "title": "PRODUCT DISPLAYS", "alt": "Product displays" },
+      "card6": { "title": "SIGNAGE HOLDERS", "alt": "Signage holders" },
+      "card7": { "title": "PROMOTIONAL GIFTS", "alt": "Promotional gift" },
+      "card8": { "title": "PRICE HOLDERS", "alt": "Price holders" },
+      "card9": { "title": "CUSTOMIZATION", "alt": "Customization" }
+    }
+  }
+  ,
+  "contact": {
+    "title": "Contact us",
+    "phoneLabel": "Tel:",
+    "emailLabel": "Email:",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
+    },
+    "send": "Send",
+    "sentSimulated": "Message sent (simulated)."
+  },
+  "budget": {
+    "title": "Request a quote",
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "details": "Project description"
+    },
+    "send": "Send request",
+    "sentSimulated": "Quote sent (simulated)."
+  }
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PONPAPERConnect</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    .cart-icon {
+      background: rgba(234, 84, 85, 0.9);
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(234, 84, 85, 0.3);
+      transition: transform 0.3s, background 0.3s;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      top: -4px;
+    }
+    .cart-icon:hover {
+      transform: scale(1.1);
+      background: rgba(234, 84, 85, 1);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">CIPEPONPAPER<span>Connect</span></div>
+    <nav class="site-nav">
+      <ul>
+        <li><a href="index.html" class="active" data-i18n="nav.home">Inicio</a></li>
+        <li><a href="pages/productes.html" data-i18n="nav.products">Productos</a></li>
+        <li><a href="pages/pedidos.html" data-i18n="nav.myOrders">Mis Pedidos</a></li>
+        <li><a href="pages/pressupost.html" data-i18n="nav.budget">Presupuesto</a></li>
+        <li><a href="pages/contacte.html" data-i18n="nav.contact">Contacto</a></li>
+        <li><a href="pages/login.html" data-i18n="nav.login">Acceder / Registrarse</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon" id="cartIcon" onclick="window.location.href='pages/productes.html'" title="Ir al carrito">
+      🛒
+    </div>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 data-i18n="hero.title">Soluciones sostenibles para rotulación y soportes publicitarios</h1>
+      <p data-i18n="hero.subtitle">Diseñamos, producimos y suministramos con materiales ecológicos y tecnológicamente avanzados.</p>
+      <a href="pages/productes.html" class="btn-cta" data-i18n="hero.cta">Ver productos</a>
+    </div>
+  </section>
+
+  <section class="destacats">
+    <h2 data-i18n="products.title">Productos destacados</h2>
+    <div class="cards-container">
+      <div class="card"><img src="img/producte1.jpg" data-i18n-attr="alt:home.cards.card1.alt" alt="Expositores para folletos"><h3 data-i18n="home.cards.card1.title">EXPOSITORES PARA FOLLETOS</h3></div>
+      <div class="card"><img src="img/producte2.jpg" data-i18n-attr="alt:home.cards.card2.alt" alt="Soportes merchandising"><h3 data-i18n="home.cards.card2.title">SOPORTES MERCHANDISING</h3></div>
+      <div class="card"><img src="img/producte3.jpg" data-i18n-attr="alt:home.cards.card3.alt" alt="Marcos portacarteles"><h3 data-i18n="home.cards.card3.title">MARCOS PORTACARTELES</h3></div>
+      <div class="card"><img src="img/producte4.jpg" data-i18n-attr="alt:home.cards.card4.alt" alt="Sistemas de exposicion"><h3 data-i18n="home.cards.card4.title">SISTEMAS DE EXPOSICION</h3></div>
+      <div class="card"><img src="img/producte5.jpg" data-i18n-attr="alt:home.cards.card5.alt" alt="Expositores de producto"><h3 data-i18n="home.cards.card5.title">EXPOSITORES DE PRODUCTO</h3></div>
+      <div class="card"><img src="img/producte6.jpg" data-i18n-attr="alt:home.cards.card6.alt" alt="Soportes de carteleria"><h3 data-i18n="home.cards.card6.title">SOPORTES DE CARTELERIA</h3></div>
+      <div class="card"><img src="img/producte7.jpg" data-i18n-attr="alt:home.cards.card7.alt" alt="Regalo promocional"><h3 data-i18n="home.cards.card7.title">REGALO PROMOCIONAL</h3></div>
+      <div class="card"><img src="img/producte8.jpg" data-i18n-attr="alt:home.cards.card8.alt" alt="Portaprecios"><h3 data-i18n="home.cards.card8.title">PORTAPRECIOS</h3></div>
+      <div class="card"><img src="img/producte9.jpg" data-i18n-attr="alt:home.cards.card9.alt" alt="Personalizacion"><h3 data-i18n="home.cards.card9.title">PERSONALIZACION</h3></div>
+    </div>
+  </section>
+
+  <section class="sobre-nosaltres">
+    <div class="sobre-imatge"><img src="img/empresa.jpg" alt="empresa"></div>
+    <div class="sobre-text">
+      <h2 data-i18n="about.title">Quiénes somos</h2>
+      <p data-i18n="about.text1">Somos CIPEPONPAPER, una empresa dedicada al diseño y fabricación de materiales de impresión y soporte publicitario, centrados en la innovación y la sostenibilidad.</p>
+      <p data-i18n="about.text2">Ofrecemos asesoramiento personalizado y un servicio integral para hacer realidad tus ideas, desde el concepto hasta el producto final.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.copyright">© 2025 CIPEPONPAPER | Diseñado por Jonathan Reina</p>
+    <div class="socials">
+      <a href="#" data-i18n="social.instagram">Instagram</a> |
+      <a href="#" data-i18n="social.linkedin">LinkedIn</a> |
+      <a href="#" data-i18n="social.youtube">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="js/logger.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function(){
+      async function detectApiBase() {
+        const override = new URLSearchParams(location.search).get('apiBase');
+        if (override) {
+          try { localStorage.setItem('apiBase', override); } catch(_){ }
+          // debug: override API base (removed for production)
+          return override.replace(/\/+$/, '');
+        }
+        const saved = window.localStorage.getItem('apiBase');
+        if (saved) {
+          // debug: using saved API base
+          return saved.replace(/\/+$/, '');
+        }
+
+        const hostBase = `${location.protocol}//${location.host}`;
+        const candidates = [
+          `${hostBase}/ponpaper-backend-1.0-SNAPSHOT`,
+          `${hostBase}/ponpaper-backend`,
+          'http://localhost:8080/ponpaper-backend-1.0-SNAPSHOT',
+          'http://localhost:8080/ponpaper-backend',
+          hostBase
+        ];
+        // debug: testing API candidates
+        for (const base of candidates) {
+          try {
+            const res = await fetch(`${base.replace(/\/+$/, '')}/api/products`, { method: 'GET', credentials: 'include' });
+            if (res.ok) {
+              const cleaned = base.replace(/\/+$/, '');
+              try { localStorage.setItem('apiBase', cleaned); } catch(_) {}
+              return cleaned;
+            }
+          } catch (e) {
+            // error testing base
+          }
+        }
+        try { localStorage.setItem('apiBase', hostBase); } catch(_) {}
+        return `${hostBase}`;
+      }
+
+      async function start() {
+        const basePath = await detectApiBase();
+        // debug: final API base path
+        const nav = document.querySelector('.site-nav ul');
+        if (!nav) {
+          // debug: navigation not found
+          return;
+        }
+        try {
+          // debug: checking session
+          const res = await fetch(`${basePath}/api/user`, { credentials: 'include' });
+          // debug: session response status
+          
+          if (res.ok) {
+            const data = await res.json();
+            // debug: user data loaded
+            const loginLink = nav.querySelector('a[href="pages/login.html"]');
+            const loginItem = loginLink ? loginLink.parentElement : null;
+            
+            if (data.authenticated && data.user) {
+              // debug: user authenticated
+              if (loginItem) loginItem.remove();
+              
+              const liUser = document.createElement('li');
+              liUser.innerHTML = `<span>Hola, ${data.user.name}</span>`;
+              
+              // Agregar enlaces al panel de administración si es ADMIN
+              if (data.user.role === 'ADMIN') {
+                const liAdminOrders = document.createElement('li');
+                const adminOrdersLink = document.createElement('a');
+                adminOrdersLink.href = 'pages/admin-pedidos.html';
+                adminOrdersLink.innerHTML = '� <span data-i18n="nav.adminOrders">Pedidos</span>';
+                adminOrdersLink.style.color = '#ea5455';
+                adminOrdersLink.style.fontWeight = 'bold';
+                liAdminOrders.appendChild(adminOrdersLink);
+                nav.appendChild(liAdminOrders);
+                
+                const liAdminProducts = document.createElement('li');
+                const adminProductsLink = document.createElement('a');
+                adminProductsLink.href = 'pages/admin-productos.html';
+                adminProductsLink.innerHTML = '🛠️ <span data-i18n="nav.adminProducts">Productos</span>';
+                adminProductsLink.style.color = '#ea5455';
+                adminProductsLink.style.fontWeight = 'bold';
+                liAdminProducts.appendChild(adminProductsLink);
+                nav.appendChild(liAdminProducts);
+              }
+              
+              const liLogout = document.createElement('li');
+              const a = document.createElement('a');
+              a.href = '#';
+              a.setAttribute('data-i18n','nav.logout');
+              a.textContent = (window.i18n && window.i18n.t) ? window.i18n.t('nav.logout') : 'Salir';
+              a.onclick = async (e) => {
+                e.preventDefault();
+                // Llamar al endpoint de logout
+                try {
+                  await fetch(`${basePath}/api/logout`, {
+                    method: 'POST',
+                    credentials: 'include'
+                  });
+                } catch(err) {
+                  __APP_LOGGER__ && __APP_LOGGER__.warn && __APP_LOGGER__.warn('Error al cerrar sesión:', err);
+                }
+                // Limpiar localStorage y cookies del lado del cliente
+                localStorage.removeItem('usuarioConectado');
+                localStorage.removeItem('username');
+                localStorage.removeItem('userId');
+                document.cookie = 'JSESSIONID=; Path=/; Max-Age=0';
+                document.cookie = 'JSESSIONID=; Path=/ponpaper-backend-1.0-SNAPSHOT; Max-Age=0';
+                location.href = 'pages/login.html';
+              };
+              liLogout.appendChild(a);
+              // Saludo traducible con parámetro {name}
+              liUser.innerHTML = `<span data-i18n="nav.hello" data-i18n-params='${JSON.stringify({name: data.user.name}).replace(/'/g, "&apos;")}'></span>`;
+              nav.appendChild(liUser);
+              nav.appendChild(liLogout);
+              // Aplicar traducciones a los nuevos elementos dinámicos
+              if (window.i18n && typeof window.i18n.applyTranslations === 'function') {
+                window.i18n.applyTranslations();
+              }
+            } else {
+              // user not authenticated (silenced)
+            }
+          } else {
+            // session check failed (silenced)
+          }
+        } catch (e) {
+          __APP_LOGGER__ && __APP_LOGGER__.warn && __APP_LOGGER__.warn('Session check failed:', e);
+        }
+      }
+      document.addEventListener('DOMContentLoaded', start);
+    })();
+  </script>
+</body>
+</html>

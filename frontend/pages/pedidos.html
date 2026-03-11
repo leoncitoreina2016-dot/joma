@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Pedidos | PONPAPERConnect</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../img/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    .orders-page {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .orders-list {
+      margin-top: 2rem;
+    }
+    .order-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .order-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    .order-id {
+      font-weight: 700;
+      color: #EA5455;
+      font-size: 1.1rem;
+    }
+    .order-date {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    .order-status {
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .status-received {
+      background: #d4edda;
+      color: #155724;
+    }
+    .status-processing {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .status-shipped {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+    .status-delivered {
+      background: #d4edda;
+      color: #155724;
+    }
+    .status-cancelled {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .order-items {
+      margin-top: 1rem;
+    }
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+    .order-item-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #e9ecef;
+    }
+    .order-item-info {
+      flex: 1;
+    }
+    .order-item-name {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .order-item-details {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    .order-item-total {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #EA5455;
+    }
+    .order-total {
+      text-align: right;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 2px solid #EA5455;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #EA5455;
+    }
+    .no-orders {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+    }
+    .no-orders h2 {
+      margin-bottom: 1rem;
+      color: #EA5455;
+    }
+    .btn-shop {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.8rem 2rem;
+      background: #EA5455;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: opacity 0.3s;
+    }
+    .btn-shop:hover {
+      opacity: 0.9;
+    }
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">CIPEPONPAPER<span>Connect</span></div>
+    <nav class="site-nav">
+      <ul>
+        <li><a href="../index.html" data-i18n="nav.home">Inicio</a></li>
+  <li><a href="productes.html" data-i18n="nav.products">Productos</a></li>
+  <li><a href="pedidos.html" class="active" data-i18n="nav.myOrders">Mis Pedidos</a></li>
+        <li><a href="pressupost.html" data-i18n="nav.budget">Presupuesto</a></li>
+        <li><a href="contacte.html" data-i18n="nav.contact">Contacto</a></li>
+        <li><a href="login.html" data-i18n="nav.login">Acceder / Registrarse</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="orders-page">
+    <h1 data-i18n="orders.title">Mis Pedidos</h1>
+    <div id="ordersContainer" class="orders-list">
+      <div class="loading" data-i18n="orders.loading">Cargando pedidos...</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.copyright">© 2025 CIPEPONPAPER | Diseñado por Jonathan Reina</p>
+    <div class="socials">
+      <a href="#" data-i18n="social.instagram">Instagram</a> |
+      <a href="#" data-i18n="social.linkedin">LinkedIn</a> |
+      <a href="#" data-i18n="social.youtube">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    let basePath = '';
+
+    async function detectApiBase() {
+      const override = new URLSearchParams(location.search).get('apiBase');
+      if (override) {
+        try { localStorage.setItem('apiBase', override); } catch(_){ }
+        return override.replace(/\/+$/, '');
+      }
+      const saved = window.localStorage.getItem('apiBase');
+      if (saved) {
+        return saved.replace(/\/+$/, '');
+      }
+
+      const hostBase = `${location.protocol}//${location.host}`;
+      const candidates = [
+        `${hostBase}/ponpaper-backend-1.0-SNAPSHOT`,
+        `${hostBase}/ponpaper-backend`,
+        'http://localhost:8080/ponpaper-backend-1.0-SNAPSHOT',
+        'http://localhost:8080/ponpaper-backend',
+        hostBase
+      ];
+
+      for (const base of candidates) {
+        try {
+          const res = await fetch(`${base.replace(/\/+$/, '')}/api/products`, { method: 'GET', credentials: 'include' });
+          if (res.ok) {
+            return base.replace(/\/+$/, '');
+          }
+        } catch (e) { }
+      }
+      return `${hostBase}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      basePath = await detectApiBase();
+      
+      // Verificar autenticación
+      await checkAuth();
+      
+      // Cargar pedidos
+      await loadOrders();
+    });
+
+    async function checkAuth() {
+      const nav = document.querySelector('.site-nav ul');
+      
+      try {
+        const res = await fetch(`${basePath}/api/user`, { credentials: 'include' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.authenticated && data.user && nav) {
+            const loginLink = nav.querySelector('a[href$="login.html"]');
+            if (loginLink && loginLink.parentElement) loginLink.parentElement.remove();
+            
+            const liUser = document.createElement('li');
+            liUser.innerHTML = `<span>Hola, ${data.user.name}</span>`;
+            const liLogout = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#';
+            a.textContent = 'Salir';
+            a.onclick = function(e) {
+              e.preventDefault();
+              fetch(`${basePath}/api/logout`, {
+                method: 'POST',
+                credentials: 'include'
+              }).then(() => {
+                localStorage.removeItem('username');
+                localStorage.removeItem('userId');
+                localStorage.removeItem('usuarioConectado');
+                window.location.href = 'login.html';
+              });
+            };
+            liLogout.appendChild(a);
+            nav.appendChild(liUser);
+            nav.appendChild(liLogout);
+          } else {
+            // No autenticado - redirigir a login
+            window.location.href = 'login.html';
+          }
+        } else {
+          window.location.href = 'login.html';
+        }
+      } catch (e) {
+        __APP_LOGGER__ && __APP_LOGGER__.warn && __APP_LOGGER__.warn('[DEBUG] Session check failed:', e);
+        window.location.href = 'login.html';
+      }
+    }
+
+    async function loadOrders() {
+      try {
+        const response = await fetch(`${basePath}/api/orders`, {
+          credentials: 'include'
+        });
+
+        if (!response.ok) {
+          throw new Error('Error al cargar pedidos');
+        }
+
+        const data = await response.json();
+        
+        if (data.status === 'ok') {
+          renderOrders(data.orders);
+        } else if (data.message === 'Usuario no autenticado') {
+          window.location.href = 'login.html';
+        } else {
+          showError('Error al cargar los pedidos');
+        }
+      } catch (error) {
+        __APP_LOGGER__ && __APP_LOGGER__.error && __APP_LOGGER__.error('Error loading orders:', error);
+        showError('Error de conexión al cargar los pedidos');
+      }
+    }
+
+    function renderOrders(orders) {
+      const container = document.getElementById('ordersContainer');
+      
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="no-orders">
+            <h2>📦 ${(window.i18n && window.i18n.t('orders.emptyTitle')) || 'No tienes pedidos todavía'}</h2>
+            <p>${(window.i18n && window.i18n.t('orders.emptyText')) || '¡Explora nuestro catálogo y realiza tu primer pedido!'}</p>
+            <a href="productes.html" class="btn-shop">${(window.i18n && window.i18n.t('orders.viewProducts')) || 'Ver productos'}</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = orders.map(order => `
+        <div class="order-card">
+          <div class="order-header">
+            <div>
+              <div class="order-id">${(window.i18n && window.i18n.t('orders.orderLabel', {id: order.id})) || ('Pedido #' + order.id)}</div>
+              <div class="order-date">${formatDate(order.created_at)}</div>
+            </div>
+            <div class="order-status ${getStatusClass(order.status)}">
+              ${getStatusText(order.status)}
+            </div>
+          </div>
+          <div class="order-items">
+            ${order.items.map(item => `
+              <div class="order-item">
+                ${item.image_url ? `
+                  <img src="../${item.image_url}" alt="${item.product_name}" class="order-item-image">
+                ` : `
+                  <div class="order-item-image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                    📦
+                  </div>
+                `}
+                <div class="order-item-info">
+                  <div class="order-item-name">${item.product_name || 'Producto'}</div>
+                  <div class="order-item-details">
+                    ${(window.i18n && window.i18n.t('orders.quantity')) || 'Cantidad'}: ${item.quantity} × €${item.price ? item.price.toFixed(2) : '0.00'}
+                  </div>
+                </div>
+                <div class="order-item-total">€${(item.quantity * item.price).toFixed(2)}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="order-total">
+            ${(window.i18n && window.i18n.t('cart.total')) || 'Total'}: €${order.total.toFixed(2)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getStatusClass(status) {
+      const statusMap = {
+        'pending': 'status-received',
+        'processing': 'status-processing',
+        'shipped': 'status-shipped',
+        'delivered': 'status-delivered',
+        'cancelled': 'status-cancelled'
+      };
+      return statusMap[status] || 'status-received';
+    }
+
+    function getStatusText(status) {
+      const key = `orders.status.${status}`;
+      return (window.i18n && window.i18n.t(key)) || {
+        'pending': 'Pendiente',
+        'processing': 'En proceso',
+        'shipped': 'Enviado',
+        'delivered': 'Entregado',
+        'cancelled': 'Cancelado'
+      }[status] || 'Pendiente';
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const options = { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      };
+      const lang = document.documentElement.lang || 'es-ES';
+      return date.toLocaleDateString(lang, options);
+    }
+
+    function showError(message) {
+      const container = document.getElementById('ordersContainer');
+      container.innerHTML = `
+        <div class="no-orders">
+          <h2>⚠️ ${message}</h2>
+          <a href="productes.html" class="btn-shop">${(window.i18n && window.i18n.t('orders.viewProducts')) || 'Ver productos'}</a>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>

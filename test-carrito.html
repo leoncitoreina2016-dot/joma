@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Test Carrito</title>
+</head>
+<body>
+  <h1>Test del Sistema de Carrito</h1>
+  <div id="output"></div>
+  <br>
+  <button onclick="testLogin()">1. Test Login</button>
+  <button onclick="testCheckUser()">2. Check User</button>
+  <button onclick="testAddToCart()">3. Add to Cart</button>
+  <button onclick="testGetCart()">4. Get Cart</button>
+  <button onclick="testCheckout()">5. Checkout</button>
+
+  <script>
+    const API_BASE = 'http://localhost:8080/ponpaper-backend-1.0-SNAPSHOT';
+    
+    function log(msg) {
+      const output = document.getElementById('output');
+      output.innerHTML += '<p>' + msg + '</p>';
+      console.log(msg);
+    }
+
+    async function testLogin() {
+      try {
+        const response = await fetch(`${API_BASE}/api/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          credentials: 'include',
+          body: new URLSearchParams({
+            email: 'admin@ponpaper.com',
+            password: 'admin123'
+          })
+        });
+        const data = await response.json();
+        log('✅ Login: ' + JSON.stringify(data));
+      } catch (e) {
+        log('❌ Login Error: ' + e.message);
+      }
+    }
+
+    async function testCheckUser() {
+      try {
+        const response = await fetch(`${API_BASE}/api/user`, {
+          credentials: 'include'
+        });
+        const data = await response.json();
+        log('✅ User Check: ' + JSON.stringify(data));
+      } catch (e) {
+        log('❌ User Check Error: ' + e.message);
+      }
+    }
+
+    async function testAddToCart() {
+      try {
+        const response = await fetch(`${API_BASE}/api/cart`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          credentials: 'include',
+          body: new URLSearchParams({
+            product_id: 1,
+            quantity: 2
+          })
+        });
+        const data = await response.json();
+        log('✅ Add to Cart: ' + JSON.stringify(data));
+      } catch (e) {
+        log('❌ Add to Cart Error: ' + e.message);
+      }
+    }
+
+    async function testGetCart() {
+      try {
+        const response = await fetch(`${API_BASE}/api/cart`, {
+          credentials: 'include'
+        });
+        const data = await response.json();
+        log('✅ Get Cart: ' + JSON.stringify(data));
+      } catch (e) {
+        log('❌ Get Cart Error: ' + e.message);
+      }
+    }
+
+    async function testCheckout() {
+      try {
+        const response = await fetch(`${API_BASE}/api/checkout`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          credentials: 'include',
+          body: new URLSearchParams({
+            shipping_name: 'Test User',
+            shipping_address: 'Test Address 123',
+            shipping_city: 'Barcelona',
+            shipping_postal_code: '08001',
+            shipping_phone: '666777888'
+          })
+        });
+        const data = await response.json();
+        log('✅ Checkout: ' + JSON.stringify(data));
+      } catch (e) {
+        log('❌ Checkout Error: ' + e.message);
+      }
+    }
+  </script>
+</body>
+</html>

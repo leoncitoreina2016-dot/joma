@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test PUT Order Status</title>
+  <style>
+    body {
+      font-family: monospace;
+      padding: 20px;
+      background: #1e1e1e;
+      color: #d4d4d4;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #252526;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    button {
+      background: #0e639c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #1177bb;
+    }
+    .log {
+      background: #1e1e1e;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 4px;
+      border-left: 3px solid #0e639c;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .success { border-left-color: #4ec9b0; }
+    .error { border-left-color: #f48771; }
+    .warning { border-left-color: #dcdcaa; }
+    h1 { color: #4ec9b0; }
+    h2 { color: #569cd6; margin-top: 20px; }
+    input {
+      background: #3c3c3c;
+      border: 1px solid #555;
+      color: #d4d4d4;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 4px;
+      width: 200px;
+    }
+    label {
+      display: inline-block;
+      width: 100px;
+      color: #9cdcfe;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Test PUT Order Status</h1>
+    <p>Prueba para diagnosticar el problema de cambio de estado de pedidos</p>
+
+    <h2>Configuración</h2>
+    <div>
+      <label>API Base:</label>
+      <input type="text" id="apiBase" value="http://localhost:8080/ponpaper-backend-1.0-SNAPSHOT">
+    </div>
+    <div>
+      <label>Order ID:</label>
+      <input type="number" id="orderId" value="1">
+    </div>
+    <div>
+      <label>Status:</label>
+      <select id="status" style="background: #3c3c3c; border: 1px solid #555; color: #d4d4d4; padding: 8px; border-radius: 4px;">
+        <option value="pending">pending</option>
+        <option value="processing" selected>processing</option>
+        <option value="shipped">shipped</option>
+        <option value="delivered">delivered</option>
+        <option value="cancelled">cancelled</option>
+      </select>
+    </div>
+
+    <h2>Pruebas</h2>
+    <button onclick="testFormUrlEncoded()">🔹 Test 1: Form URL-Encoded (actual)</button>
+    <button onclick="testJSON()">🔹 Test 2: JSON</button>
+    <button onclick="testQueryString()">🔹 Test 3: Query String</button>
+    <button onclick="clearLogs()">🗑️ Limpiar Logs</button>
+
+    <h2>Logs</h2>
+    <div id="logs"></div>
+  </div>
+
+  <script>
+    const logsDiv = document.getElementById('logs');
+
+    function log(message, type = 'log') {
+      const div = document.createElement('div');
+      div.className = `log ${type}`;
+      div.textContent = new Date().toLocaleTimeString() + ' | ' + message;
+      logsDiv.appendChild(div);
+      logsDiv.scrollTop = logsDiv.scrollHeight;
+    }
+
+    function clearLogs() {
+      logsDiv.innerHTML = '';
+    }
+
+    async function testFormUrlEncoded() {
+      log('═══════════════════════════════════════════════════', 'warning');
+      log('TEST 1: Form URL-Encoded (como lo hace el frontend)', 'warning');
+      log('═══════════════════════════════════════════════════', 'warning');
+      
+      const apiBase = document.getElementById('apiBase').value;
+      const orderId = document.getElementById('orderId').value;
+      const status = document.getElementById('status').value;
+
+      const params = new URLSearchParams();
+      params.append('order_id', orderId);
+      params.append('status', status);
+      const body = params.toString();
+
+      log('📤 Request Details:');
+      log('   URL: ' + apiBase + '/api/admin/orders');
+      log('   Method: PUT');
+      log('   Content-Type: application/x-www-form-urlencoded');
+      log('   Body: ' + body);
+      log('   Body Length: ' + body.length);
+
+      try {
+        const response = await fetch(`${apiBase}/api/admin/orders`, {
+          method: 'PUT',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Content-Length': body.length.toString()
+          },
+          body: body
+        });
+
+        log('📥 Response:');
+        log('   Status: ' + response.status + ' ' + response.statusText);
+        log('   Headers: ' + JSON.stringify([...response.headers], null, 2));
+
+        const data = await response.json();
+        log('   Body: ' + JSON.stringify(data, null, 2));
+
+        if (data.status === 'ok') {
+          log('✅ SUCCESS: ' + data.message, 'success');
+        } else {
+          log('❌ ERROR: ' + data.message, 'error');
+        }
+      } catch (error) {
+        log('❌ EXCEPTION: ' + error.message, 'error');
+        console.error(error);
+      }
+    }
+
+    async function testJSON() {
+      log('═══════════════════════════════════════════════════', 'warning');
+      log('TEST 2: JSON (alternativa)', 'warning');
+      log('═══════════════════════════════════════════════════', 'warning');
+      
+      const apiBase = document.getElementById('apiBase').value;
+      const orderId = document.getElementById('orderId').value;
+      const status = document.getElementById('status').value;
+
+      const payload = {
+        order_id: parseInt(orderId),
+        status: status
+      };
+      const body = JSON.stringify(payload);
+
+      log('📤 Request Details:');
+      log('   URL: ' + apiBase + '/api/admin/orders');
+      log('   Method: PUT');
+      log('   Content-Type: application/json');
+      log('   Body: ' + body);
+
+      try {
+        const response = await fetch(`${apiBase}/api/admin/orders`, {
+          method: 'PUT',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: body
+        });
+
+        log('📥 Response:');
+        log('   Status: ' + response.status + ' ' + response.statusText);
+
+        const data = await response.json();
+        log('   Body: ' + JSON.stringify(data, null, 2));
+
+        if (data.status === 'ok') {
+          log('✅ SUCCESS: ' + data.message, 'success');
+        } else {
+          log('❌ ERROR: ' + data.message, 'error');
+        }
+      } catch (error) {
+        log('❌ EXCEPTION: ' + error.message, 'error');
+        console.error(error);
+      }
+    }
+
+    async function testQueryString() {
+      log('═══════════════════════════════════════════════════', 'warning');
+      log('TEST 3: Query String (fallback)', 'warning');
+      log('═══════════════════════════════════════════════════', 'warning');
+      
+      const apiBase = document.getElementById('apiBase').value;
+      const orderId = document.getElementById('orderId').value;
+      const status = document.getElementById('status').value;
+
+      const url = `${apiBase}/api/admin/orders?order_id=${orderId}&status=${status}`;
+
+      log('📤 Request Details:');
+      log('   URL: ' + url);
+      log('   Method: PUT');
+
+      try {
+        const response = await fetch(url, {
+          method: 'PUT',
+          credentials: 'include'
+        });
+
+        log('📥 Response:');
+        log('   Status: ' + response.status + ' ' + response.statusText);
+
+        const data = await response.json();
+        log('   Body: ' + JSON.stringify(data, null, 2));
+
+        if (data.status === 'ok') {
+          log('✅ SUCCESS: ' + data.message, 'success');
+        } else {
+          log('❌ ERROR: ' + data.message, 'error');
+        }
+      } catch (error) {
+        log('❌ EXCEPTION: ' + error.message, 'error');
+        console.error(error);
+      }
+    }
+
+    // Auto-detectar API base
+    window.addEventListener('load', async () => {
+      const candidates = [
+        'http://localhost:8080',
+        'http://localhost:8080/ponpaper-backend-1.0-SNAPSHOT',
+        'http://localhost:8080/ponpaper-backend'
+      ];
+      
+      for (const base of candidates) {
+        try {
+          const res = await fetch(`${base}/api/products`, { method: 'GET' });
+          if (res.ok) {
+            document.getElementById('apiBase').value = base;
+            log('✅ API detectada en: ' + base, 'success');
+            break;
+          }
+        } catch (e) { }
+      }
+    });
+  </script>
+</body>
+</html>

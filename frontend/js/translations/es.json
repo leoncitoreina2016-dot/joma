@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "products": "Productos",
+    "budget": "Presupuesto", 
+    "contact": "Contacto",
+    "login": "Acceder / Registrarse",
+    "myOrders": "Mis Pedidos",
+    "logout": "Salir",
+    "adminPanel": "Panel Admin",
+    "adminProducts": "Productos (Admin)",
+    "adminOrders": "Pedidos (Admin)",
+    "hello": "Hola, {name}"
+  },
+  "hero": {
+    "title": "Soluciones sostenibles para rotulación y soportes publicitarios",
+    "subtitle": "Diseñamos, producimos y suministramos con materiales ecológicos y tecnológicamente avanzados.",
+    "cta": "Ver productos"
+  },
+  "products": {
+    "title": "Productos destacados",
+    "pageTitle": "Productos",
+    "loadError": "Error al cargar productos",
+    "emptyList": "No hay productos disponibles",
+    "materialLabel": "Material: {material}",
+    "stock": {
+      "out": "Sin stock",
+      "low": "Pocas unidades ({count})",
+      "in": "En stock ({count})"
+    }
+  },
+  "about": {
+    "title": "Quiénes somos",
+    "text1": "Somos CIPEPONPAPER, una empresa dedicada al diseño y fabricación de materiales de impresión y soporte publicitario, centrados en la innovación y la sostenibilidad.",
+    "text2": "Ofrecemos asesoramiento personalizado y un servicio integral para hacer realidad tus ideas, desde el concepto hasta el producto final."
+  },
+  "footer": {
+    "copyright": "© 2025 CIPEPONPAPER | Diseñado por Jonathan Reina"
+  },
+  "auth": {
+    "title": "Acceder o registrarse",
+    "register": "Registrarse",
+    "login": "Iniciar sesión",
+    "username": "Usuario",
+    "email": "Correo electrónico", 
+    "password": "Contraseña",
+    "createAccount": "Crear cuenta",
+    "enter": "Entrar"
+  },
+  "errors": {
+    "connection": "Error de conexión",
+    "requiredData": "Faltan datos obligatorios",
+    "invalidCredentials": "Usuario o contraseña incorrectos",
+    "emailExists": "El correo ya está registrado",
+    "registerSuccess": "Usuario registrado correctamente",
+    "loginSuccess": "Login correcto"
+  },
+  "cart": {
+    "title": "Carrito de compras",
+    "addToCart": "Añadir al carrito",
+    "removeFromCart": "Eliminar del carrito",
+    "empty": "El carrito está vacío",
+    "total": "Total",
+    "checkout": "Finalizar compra",
+    "close": "Cerrar",
+    "continueShopping": "Seguir comprando",
+    "quantity": "Cantidad",
+    "price": "Precio",
+    "itemTotal": "Subtotal",
+    "addSuccess": "Producto añadido al carrito",
+    "addError": "Error al añadir al carrito",
+    "updateError": "Error al actualizar la cantidad",
+    "removeError": "Error al eliminar del carrito",
+    "removeSuccess": "Producto eliminado del carrito",
+    "loginRequired": "Debes iniciar sesión para usar el carrito",
+    "minQuantityError": "La cantidad mínima es 1",
+    "maxStockError": "Stock máximo disponible: {count} unidades",
+    "stockMaxReached": "Stock máximo alcanzado"
+  }
+  ,
+  "checkout": {
+    "title": "Finalizar compra",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar pedido",
+    "error": "Error al procesar el pedido",
+    "success": "¡Pedido #{order_id} realizado con éxito! Total: €{total}",
+    "form": {
+      "name": "Nombre completo *",
+      "address": "Dirección *",
+      "city": "Ciudad *",
+      "postalCode": "Código postal *",
+      "phone": "Teléfono"
+    }
+  },
+  "orders": {
+    "title": "Mis Pedidos",
+    "loading": "Cargando pedidos...",
+    "emptyTitle": "No tienes pedidos todavía",
+    "emptyText": "¡Explora nuestro catálogo y realiza tu primer pedido!",
+    "viewProducts": "Ver productos",
+    "orderLabel": "Pedido #{id}",
+    "quantity": "Cantidad",
+    "status": {
+      "pending": "Pendiente",
+      "processing": "En proceso",
+      "shipped": "Enviado",
+      "delivered": "Entregado",
+      "cancelled": "Cancelado"
+    }
+  }
+  ,
+  "social": {
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "youtube": "YouTube"
+  },
+  "home": {
+    "cards": {
+      "card1": { "title": "EXPOSITORES PARA FOLLETOS", "alt": "Expositores para folletos" },
+      "card2": { "title": "SOPORTES MERCHANDISING", "alt": "Soportes merchandising" },
+      "card3": { "title": "MARCOS PORTACARTELES", "alt": "Marcos portacarteles" },
+      "card4": { "title": "SISTEMAS DE EXPOSICION", "alt": "Sistemas de exposición" },
+      "card5": { "title": "EXPOSITORES DE PRODUCTO", "alt": "Expositores de producto" },
+      "card6": { "title": "SOPORTES DE CARTELERIA", "alt": "Soportes de cartelería" },
+      "card7": { "title": "REGALO PROMOCIONAL", "alt": "Regalo promocional" },
+      "card8": { "title": "PORTAPRECIOS", "alt": "Portaprecios" },
+      "card9": { "title": "PERSONALIZACION", "alt": "Personalización" }
+    }
+  }
+  ,
+  "contact": {
+    "title": "Contacta con nosotros",
+    "phoneLabel": "Tel:",
+    "emailLabel": "Email:",
+    "form": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "message": "Mensaje"
+    },
+    "send": "Enviar",
+    "sentSimulated": "Mensaje enviado (simulado)."
+  },
+  "budget": {
+    "title": "Solicita un presupuesto",
+    "form": {
+      "name": "Nombre y apellidos",
+      "email": "Correo electrónico",
+      "details": "Descripción del proyecto"
+    },
+    "send": "Enviar solicitud",
+    "sentSimulated": "Presupuesto enviado (simulado)."
+  }
+}

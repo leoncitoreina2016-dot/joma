@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Admin Orders</title>
+</head>
+<body>
+    <h1>Test de Acceso a Pedidos</h1>
+    
+    <div>
+        <h2>1. Login</h2>
+        <input type="text" id="username" value="admin" placeholder="Username">
+        <input type="password" id="password" value="admin123" placeholder="Password">
+        <button onclick="doLogin()">Login</button>
+        <div id="loginResult"></div>
+    </div>
+
+    <div>
+        <h2>2. Verificar Usuario</h2>
+        <button onclick="checkUser()">Check User</button>
+        <div id="userResult"></div>
+    </div>
+
+    <div>
+        <h2>3. Obtener Pedidos</h2>
+        <button onclick="getOrders()">Get Orders</button>
+        <div id="ordersResult"></div>
+    </div>
+
+    <script>
+        const basePath = 'http://localhost:8080/ponpaper-backend-1.0-SNAPSHOT';
+
+        async function doLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const formData = new URLSearchParams();
+            formData.append('username', username);
+            formData.append('password', password);
+
+            try {
+                const response = await fetch(`${basePath}/api/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: formData,
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+                document.getElementById('loginResult').innerHTML = 
+                    `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                
+                if (data.status === 'ok') {
+                    alert('✅ Login exitoso');
+                } else {
+                    alert('❌ Error en login: ' + data.message);
+                }
+            } catch (error) {
+                document.getElementById('loginResult').innerHTML = 
+                    `<pre style="color:red">Error: ${error.message}</pre>`;
+            }
+        }
+
+        async function checkUser() {
+            try {
+                const response = await fetch(`${basePath}/api/user`, {
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+                document.getElementById('userResult').innerHTML = 
+                    `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('userResult').innerHTML = 
+                    `<pre style="color:red">Error: ${error.message}</pre>`;
+            }
+        }
+
+        async function getOrders() {
+            try {
+                const response = await fetch(`${basePath}/api/admin/orders`, {
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+                document.getElementById('ordersResult').innerHTML = 
+                    `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                
+                if (data.status === 'error') {
+                    alert('❌ ' + data.message);
+                }
+            } catch (error) {
+                document.getElementById('ordersResult').innerHTML = 
+                    `<pre style="color:red">Error: ${error.message}</pre>`;
+            }
+        }
+    </script>
+</body>
+</html>

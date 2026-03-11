@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+  <display-name>PONPAPERConnect</display-name>
+
+  <filter>
+    <filter-name>CorsFilter</filter-name>
+    <filter-class>com.ponpaper.servlets.CorsFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>CorsFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <session-config>
+    <!-- Tiempo de inactividad: 30 minutos (en minutos) -->
+    <session-timeout>30</session-timeout>
+    <cookie-config>
+      <name>JSESSIONID</name>
+      <!-- En desarrollo local (HTTP), no marcar Secure para que el navegador envíe la cookie -->
+      <secure>false</secure>
+      <!-- Max-Age -1 significa que la cookie expira al cerrar el navegador (cookie de sesión) -->
+      <max-age>-1</max-age>
+    </cookie-config>
+  </session-config>
+</web-app>
